@@ -6,7 +6,7 @@ import {
     FileText,
     Pill,
     CreditCard,
-    BarChart3,
+    Building2,
     LogOut,
     X,
     Heart,
@@ -15,13 +15,22 @@ import {
 import { useAuthStore } from '../../store/authStore';
 import { useNavigate } from 'react-router-dom';
 import { cn } from '../../utils/cn';
-import { APP_NAME } from '../../utils/constants';
+import { APP_NAME, USER_ROLES } from '../../utils/constants';
+import { hasAccess } from '../../utils/rbac';
+import type { UserRole } from '../../utils/constants';
 
 interface SidebarProps {
     isMobileOpen: boolean;
     onMobileClose: () => void;
     isDesktopCollapsed: boolean;
     onDesktopToggle: () => void;
+}
+
+interface MenuItem {
+    name: string;
+    path: string;
+    icon: React.ReactElement;
+    allowedRoles: UserRole[];
 }
 
 const Sidebar = ({
@@ -38,55 +47,73 @@ const Sidebar = ({
         navigate('/login');
     };
 
-    // Role-based menu items
-    const menuItems = [
+    // Define menu items with role-based access
+    const menuItems: MenuItem[] = [
+        // Dashboard - All roles
         {
             name: 'Dashboard',
             path: '/dashboard',
             icon: <LayoutDashboard size={20} />,
-            roles: ['super_admin', 'hospital_admin', 'doctor', 'assistant', 'reception'],
+            allowedRoles: [
+                USER_ROLES.SUPER_ADMIN,
+                USER_ROLES.HOSPITAL_ADMIN,
+                USER_ROLES.DOCTOR,
+                USER_ROLES.RECEPTION,
+                USER_ROLES.ASSISTANT,
+            ],
         },
+        // SUPER_ADMIN specific
         {
-            name: 'Patients',
-            path: '/dashboard/patients',
-            icon: <Users size={20} />,
-            roles: ['super_admin', 'hospital_admin', 'doctor', 'assistant', 'reception'],
+            name: 'Hospitals',
+            path: '/dashboard/hospitals',
+            icon: <Building2 size={20} />,
+            allowedRoles: [USER_ROLES.SUPER_ADMIN],
         },
+        // HOSPITAL_ADMIN specific
+        {
+            name: 'Users',
+            path: '/dashboard/users',
+            icon: <Users size={20} />,
+            allowedRoles: [USER_ROLES.HOSPITAL_ADMIN, USER_ROLES.SUPER_ADMIN],
+        },
+        // DOCTOR specific
         {
             name: 'Visits',
             path: '/dashboard/visits',
             icon: <CalendarDays size={20} />,
-            roles: ['super_admin', 'hospital_admin', 'doctor', 'assistant', 'reception'],
-        },
-        {
-            name: 'History Form',
-            path: '/dashboard/history-form',
-            icon: <FileText size={20} />,
-            roles: ['super_admin', 'hospital_admin', 'assistant'],
+            allowedRoles: [USER_ROLES.DOCTOR, USER_ROLES.RECEPTION],
         },
         {
             name: 'Prescriptions',
             path: '/dashboard/prescriptions',
             icon: <Pill size={20} />,
-            roles: ['super_admin', 'hospital_admin', 'doctor'],
+            allowedRoles: [USER_ROLES.DOCTOR],
+        },
+        // RECEPTION specific
+        {
+            name: 'Patients',
+            path: '/dashboard/patients',
+            icon: <Users size={20} />,
+            allowedRoles: [USER_ROLES.RECEPTION],
         },
         {
             name: 'Billing',
             path: '/dashboard/billing',
             icon: <CreditCard size={20} />,
-            roles: ['super_admin', 'hospital_admin', 'reception'],
+            allowedRoles: [USER_ROLES.RECEPTION],
         },
+        // ASSISTANT_DOCTOR specific
         {
-            name: 'Reports',
-            path: '/dashboard/reports',
-            icon: <BarChart3 size={20} />,
-            roles: ['super_admin', 'hospital_admin', 'doctor'],
+            name: 'Patient History Form',
+            path: '/dashboard/history-form',
+            icon: <FileText size={20} />,
+            allowedRoles: [USER_ROLES.ASSISTANT],
         },
     ];
 
-    // Filter menu items based on user role
+    // Filter menu items based on user role using hasAccess helper
     const filteredMenuItems = menuItems.filter((item) =>
-        item.roles.includes(user?.role || '')
+        hasAccess(user?.role, item.allowedRoles)
     );
 
     return (
@@ -94,7 +121,7 @@ const Sidebar = ({
             {/* Mobile Overlay */}
             {isMobileOpen && (
                 <div
-                    className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+                    className="fixed inset-0 bg-black/50 z-20 lg:hidden"
                     onClick={onMobileClose}
                 />
             )}
@@ -102,14 +129,16 @@ const Sidebar = ({
             {/* Sidebar */}
             <aside
                 className={cn(
-                    'fixed lg:static inset-y-0 left-0 z-50 bg-white border-r border-gray-200 transform transition-all duration-300 ease-in-out flex flex-col',
+                    'fixed lg:sticky inset-y-0 left-0 z-30 bg-white border-r border-gray-200 transform transition-all duration-300 ease-in-out flex flex-col',
                     // Mobile styles
                     isMobileOpen ? 'translate-x-0' : '-translate-x-full',
                     'lg:translate-x-0',
                     // Desktop width - collapsed or expanded
                     isDesktopCollapsed ? 'lg:w-20' : 'lg:w-64',
                     // Mobile always full width
-                    'w-64'
+                    'w-64',
+                    // Ensure sidebar stays below navbar and is sticky on desktop
+                    'lg:top-0 lg:h-screen'
                 )}
             >
                 {/* Header - Only visible on mobile */}

@@ -15,6 +15,10 @@ import HistoryFormPage from './pages/dashboard/HistoryFormPage';
 import PrescriptionsPage from './pages/dashboard/PrescriptionsPage';
 import BillingPage from './pages/dashboard/BillingPage';
 import ReportsPage from './pages/dashboard/ReportsPage';
+import HospitalsListPage from './pages/dashboard/HospitalsListPage';
+import RegisterHospitalPage from './pages/dashboard/RegisterHospitalPage';
+import UsersListPage from './pages/dashboard/UsersListPage';
+import CreateUserPage from './pages/dashboard/CreateUserPage';
 
 // Components
 import ProtectedRoute from './components/shared/ProtectedRoute';
@@ -45,6 +49,18 @@ function App() {
           }
         >
           <Route index element={<DashboardHome />} />
+
+          {/* Hospital Management Routes */}
+          <Route path="hospitals" element={<HospitalsListPage />} />
+          <Route path="hospitals/register" element={<RegisterHospitalPage />} />
+          <Route path="hospitals/edit/:id" element={<RegisterHospitalPage />} />
+
+          {/* User Management */}
+          <Route path="users" element={<UsersListPage />} />
+          <Route path="create-user" element={<CreateUserPage />} />
+          <Route path="edit-user/:id" element={<CreateUserPage />} />
+
+          {/* Patient Management */}
           <Route path="patients" element={<PatientsPage />} />
           <Route path="visits" element={<VisitsPage />} />
           <Route path="history-form" element={<HistoryFormPage />} />

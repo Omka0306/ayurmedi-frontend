@@ -9,9 +9,9 @@ export const APP_NAME = 'AyurMedi';
 export const USER_ROLES = {
     SUPER_ADMIN: 'super_admin',
     HOSPITAL_ADMIN: 'hospital_admin',
-    DOCTOR: 'doctor',
-    ASSISTANT: 'assistant',
-    RECEPTION: 'reception',
+    DOCTOR: 'DOCTOR',
+    ASSISTANT: 'ASSISTANT',
+    RECEPTION: 'RECEPTION',
 } as const;
 
 export type UserRole = typeof USER_ROLES[keyof typeof USER_ROLES];

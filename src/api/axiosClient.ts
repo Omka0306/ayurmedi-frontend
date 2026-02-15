@@ -53,7 +53,8 @@ axiosClient.interceptors.response.use(
         if (error.response) {
             // Server responded with error
             const data = error.response.data as any;
-            apiError.message = data?.message || data?.error || 'Server error occurred';
+            // Extract both message and details from API response
+            apiError.message = data?.details || data?.message || data?.error || 'Server error occurred';
             apiError.code = data?.code;
 
             // Auto-logout on 401 Unauthorized
