@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Head-Object -First 30)",
+      "Read(//d/ayurmedi-frontend/src/app/\\(app\\)/patients/**)",
+      "PowerShell(ls \"D:\\\\ayurmedi-frontend\\\\src\\\\app\" -Recurse -Filter \"page.tsx\" | Select-Object FullName | Where-Object { $_.FullName -match \"register|new|create\" })",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"D:\\\\ayurmedi-frontend\\\\src\\\\app\\\\\\(app\\)\\\\patients\\\\new\")",
+      "PowerShell(\\(Get-Content \"D:\\\\ayurmedi-frontend\\\\src\\\\app\\\\\\(app\\)\\\\patients\\\\new\\\\page.tsx\"\\).Count)",
+      "Bash(node -e \"require\\('date-fns'\\); console.log\\('ok'\\)\")",
+      "Bash(powershell -command \"Get-Content 'C:\\\\Users\\\\HP\\\\.claude\\\\projects\\\\d--ayurmedi-frontend\\\\6f5b01ae-ceeb-4d6d-bf86-e321b6628e7d.jsonl' | Select-Object -Last 100\")",
+      "Bash(grep -i \"panchakarma\" \"C:\\\\Users\\\\HP\\\\.claude\\\\projects\\\\d--ayurmedi-frontend\\\\6f5b01ae-ceeb-4d6d-bf86-e321b6628e7d.jsonl\" | head -5)",
+      "Read(//c/Users/HP/.claude/projects/d--ayurmedi-frontend/**)",
+      "Bash(grep -o 'PANCHAKARMA[^\\\\\\\\]*' \"C:\\\\Users\\\\HP\\\\.claude\\\\projects\\\\d--ayurmedi-frontend\\\\6f5b01ae-ceeb-4d6d-bf86-e321b6628e7d.jsonl\")",
+      "Bash(grep -o 'PANCHAKARMA \\(Therapy Stack\\)\\\\\\\\n\\\\\\\\n.*POST /hospitals[^}]*}[^}]*}[^>]*' \"C:\\\\Users\\\\HP\\\\.claude\\\\projects\\\\d--ayurmedi-frontend\\\\6f5b01ae-ceeb-4d6d-bf86-e321b6628e7d.jsonl\")",
+      "PowerShell($content = Get-Content 'C:\\\\Users\\\\HP\\\\.claude\\\\projects\\\\d--ayurmedi-frontend\\\\6f5b01ae-ceeb-4d6d-bf86-e321b6628e7d.jsonl' -Raw; $idx = $content.IndexOf\\('PANCHAKARMA \\(Therapy Stack\\)'\\); $len = [Math]::Min\\(5000, $content.Length - $idx\\); $content.Substring\\($idx, $len\\))",
+      "PowerShell($content = Get-Content 'C:\\\\Users\\\\HP\\\\.claude\\\\projects\\\\d--ayurmedi-frontend\\\\6f5b01ae-ceeb-4d6d-bf86-e321b6628e7d.jsonl' -Raw; $idx = $content.IndexOf\\('## 14.'\\); $len = [Math]::Min\\(8000, $content.Length - $idx\\); $content.Substring\\($idx, $len\\))",
+      "PowerShell($content = Get-Content 'C:\\\\Users\\\\HP\\\\.claude\\\\projects\\\\d--ayurmedi-frontend\\\\6f5b01ae-ceeb-4d6d-bf86-e321b6628e7d.jsonl' -Raw; $idx = $content.IndexOf\\('## 3. HOSPITAL'\\); $len = [Math]::Min\\(4000, $content.Length - $idx\\); $content.Substring\\($idx, $len\\))"
+    ]
+  }
+}
